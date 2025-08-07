@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}تبرع الآن - جمعية الخير{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center text-white">
+        <h1 class="display-4 fw-bold">تبرع الآن</h1>
+        <p class="lead">ساهم في صنع الفرق وكن جزءاً من التغيير الإيجابي</p>
+    </div>
+</section>
+
+<!-- Donation Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-heart me-2"></i>نموذج التبرع</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="donor_name" class="form-label">الاسم الكامل *</label>
+                                    <input type="text" class="form-control" id="donor_name" name="donor_name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="donor_email" class="form-label">البريد الإلكتروني *</label>
+                                    <input type="email" class="form-control" id="donor_email" name="donor_email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="donor_phone" class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" id="donor_phone" name="donor_phone">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="donation_type" class="form-label">نوع التبرع *</label>
+                                    <select class="form-select" id="donation_type" name="donation_type" required>
+                                        <option value="">اختر نوع التبرع</option>
+                                        <option value="money">تبرع مالي</option>
+                                        <option value="goods">تبرع عيني</option>
+                                        <option value="volunteer">تطوع</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="amount" class="form-label">المبلغ (ريال سعودي)</label>
+                                    <input type="number" class="form-control" id="amount" name="amount" min="1" step="0.01">
+                                    <div class="form-text">اتركه فارغاً إذا لم يكن تبرعاً مالياً</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="project" class="form-label">المشروع (اختياري)</label>
+                                    <select class="form-select" id="project" name="project">
+                                        <option value="">تبرع عام</option>
+                                        {% for project in projects %}
+                                        <option value="{{ project.id }}">{{ project.title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="description" class="form-label">وصف التبرع أو ملاحظات</label>
+                                <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="is_anonymous" name="is_anonymous">
+                                <label class="form-check-label" for="is_anonymous">
+                                    تبرع مجهول (لن يتم عرض اسمك)
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-heart me-2"></i>إرسال التبرع
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Methods -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center section-title">طرق التبرع</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-credit-card text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>التبرع الإلكتروني</h4>
+                        <p>يمكنك التبرع بسهولة عبر الموقع باستخدام بطاقتك الائتمانية أو حسابك البنكي.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-university text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>التحويل البنكي</h4>
+                        <p>يمكنك التحويل مباشرة إلى حساب الجمعية في البنك الأهلي السعودي: 123456789</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-mobile-alt text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>التطبيقات البنكية</h4>
+                        <p>استخدم تطبيق البنك الخاص بك للتحويل السريع والآمن إلى حساب الجمعية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Donate -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center section-title">لماذا التبرع معنا؟</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-shield-alt text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>الشفافية والأمان</h5>
+                        <p>نضمن الشفافية الكاملة في استخدام التبرعات ونقدم تقارير دورية عن أنشطتنا.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-chart-line text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>الأثر المباشر</h5>
+                        <p>تبرعك يصل مباشرة للمحتاجين ويحدث فرقاً حقيقياً في حياتهم.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-certificate text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>معتمدة رسمياً</h5>
+                        <p>الجمعية مرخصة ومعتمدة من وزارة الموارد البشرية والتنمية الاجتماعية.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>فريق متخصص</h5>
+                        <p>لدينا فريق من المتخصصين والمتطوعين المدربين لضمان وصول المساعدة للمستحقين.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('donation_type').addEventListener('change', function() {
+    const amountField = document.getElementById('amount');
+    const amountLabel = document.querySelector('label[for="amount"]');
+    
+    if (this.value === 'money') {
+        amountField.required = true;
+        amountLabel.innerHTML = 'المبلغ (ريال سعودي) *';
+    } else {
+        amountField.required = false;
+        amountLabel.innerHTML = 'المبلغ (ريال سعودي)';
+    }
+});
+</script>
+{% endblock %}
+

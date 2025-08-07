@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}الرئيسية - جمعية الخير{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">معاً نبني مستقبلاً أفضل</h1>
+                <p class="lead mb-4">انضم إلينا في رحلة العطاء والخير. نعمل على تحسين حياة المحتاجين وبناء مجتمع أكثر تضامناً وعطاءً.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'donations:donate' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-heart me-2"></i>تبرع الآن
+                    </a>
+                    <a href="{% url 'about:about_us' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>اعرف المزيد
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-hands-helping" style="font-size: 200px; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-users text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h3 class="text-primary">1000+</h3>
+                        <p class="text-muted">مستفيد</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-project-diagram text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h3 class="text-primary">50+</h3>
+                        <p class="text-muted">مشروع</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-hand-holding-heart text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h3 class="text-primary">500+</h3>
+                        <p class="text-muted">متطوع</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-globe text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h3 class="text-primary">20+</h3>
+                        <p class="text-muted">مدينة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center section-title">مشاريعنا المميزة</h2>
+        <div class="row">
+            {% for project in featured_projects %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-image text-muted" style="font-size: 3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text flex-grow-1">{{ project.description|truncatewords:20 }}</p>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>المبلغ المجمع</span>
+                                <span>{{ project.raised_amount }} ريال</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: {{ project.progress_percentage }}%"></div>
+                            </div>
+                            <small class="text-muted">الهدف: {{ project.target_amount }} ريال</small>
+                        </div>
+                        <a href="{% url 'projects:detail' project.id %}" class="btn btn-primary">
+                            <i class="fas fa-eye me-2"></i>عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">لا توجد مشاريع متاحة حالياً</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'projects:list' %}" class="btn btn-outline-primary">
+                <i class="fas fa-list me-2"></i>عرض جميع المشاريع
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center section-title">آخر الأخبار</h2>
+        <div class="row">
+            {% for article in latest_news %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if article.image %}
+                    <img src="{{ article.image.url }}" class="card-img-top" alt="{{ article.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-newspaper text-muted" style="font-size: 3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text flex-grow-1">{{ article.content|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">{{ article.published_date|date:"d/m/Y" }}</small>
+                            <a href="{% url 'news:detail' article.id %}" class="btn btn-sm btn-outline-primary">
+                                اقرأ المزيد
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">لا توجد أخبار متاحة حالياً</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'news:list' %}" class="btn btn-outline-primary">
+                <i class="fas fa-newspaper me-2"></i>عرض جميع الأخبار
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center text-white">
+        <h2 class="mb-4">كن جزءاً من التغيير</h2>
+        <p class="lead mb-4">انضم إلينا اليوم وساهم في صنع الفرق في حياة الآخرين</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'donations:donate' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-heart me-2"></i>تبرع الآن
+            </a>
+            <a href="{% url 'contact:contact_us' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-envelope me-2"></i>تطوع معنا
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
